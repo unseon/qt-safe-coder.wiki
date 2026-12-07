@@ -1,6 +1,6 @@
 # Qt Safe Coder
 
-Qt Safe Coder is an independent research project on formally verified static analysis for C++ and Qt. The goal is to check both AI-generated and existing application code while keeping the existing Qt SDK, compiler, ABI, and runtime.
+Qt Safe Coder is an open-source research project for C++ and Qt that brings together formally verified static analysis and AI-assisted code generation.
 
 ## Current implementation
 
