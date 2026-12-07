@@ -1,6 +1,6 @@
 # Qt Safe Coder
 
-Qt Safe Coder is an open-source research project for C++ and Qt that brings together formally verified static analysis and AI-assisted code generation.
+Qt Safe Coder is an open-source research project focused on making C++ and Qt applications safer through formally verified static analysis and AI-assisted code generation.
 
 ## Current implementation
 
