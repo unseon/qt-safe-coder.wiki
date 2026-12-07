@@ -1,5 +1,21 @@
 [Verification](https://github.com/unseon/qt-safe-coder/wiki/Verification)
 
+## Juliet CWE-416 벤치마크
+
+Juliet 1.3 CWE-416 전체 459개 사례에서 Qt Safe Coder는 모든 `good`에
+`PASS`, 모든 `bad`에 `FAIL`을 반환했다. 각 분석 시작 함수를 지정한
+실행에서 두 도구 모두 `good`의 UAF 오진은 0건이었다.
+
+| 도구 | UAF 검출 | Precision | Recall |
+| --- | ---: | ---: | ---: |
+| Qt Safe Coder | 459 / 459 | 100% | 100% |
+| Clang Static Analyzer 19.1.7 | 210 / 459 | 100% | 45.8% |
+
+Qt Safe Coder는 Juliet 전용 IR 변환기를 사용했다. Clang은 기본 검사기를
+사용했고, 파일 간 분석은 꺼져 있었다. [벤치마크 보고서, 항목별 결과와 재현 절차](https://github.com/unseon/qt-safe-coder/blob/main/docs/juliet-uaf.md)
+
+## 초기 검증 기록
+
 **2026-12-07 · 기준 커밋 `246cd91`**
 
 이 문서는 지금까지 확인한 결과와 다음 실험의 완료 기준을 함께 기록한다. 첫 목표는 Modern C++과 Qt Core 코드에서 use-after-free(UAF)를 검출하고, `PASS`가 성립하는 범위를 설명하는 것이다. 위키의 49개 항목은 전체 연구 후보다. 이 문서는 그중 수명 검증에 바로 연결되는 사례를 다룬다. [Safety Coverage 비교표](https://github.com/unseon/qt-safe-coder/wiki/Safety-Coverage-%E2%80%94-Comparison-with-Rust-and-MISRA-C%2B%2B)
