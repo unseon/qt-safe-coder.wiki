@@ -13,6 +13,10 @@ The [project README](https://github.com/unseon/qt-safe-coder#quick-start) record
 | Branches | A conditional delete can be translated into two explicit paths. The combined checker returns FAIL when the path that frees the object reaches an invalid read. |
 | Function calls | The experimental effects checker tracks possible frees using manually supplied function summaries. In the cross-file example it returns FAIL with the may-free summary and UNKNOWN without it. |
 
+## Verification
+
+[Verification](https://github.com/unseon/qt-safe-coder/wiki/Verification) indexes validation results and planned experiments by safety property.
+
 ## Research objective
 
 Compile and run the same Lean analysis function whose soundness is proved. Static analysis examines code or IR without executing the application. The proof connects the checker's output to the independently defined semantics, under the model's assumptions. Testing checks specific examples. Soundness establishes a claim over every IR program in the theorem's domain.
