@@ -4,7 +4,7 @@ Qt Safe Coder is an open-source research project focused on making C++ and Qt ap
 
 ## Current implementation
 
-The [project README](https://github.com/unseon/qt-safe-coder#phase-0--verified-use-after-free-checker) records the tested implementation. The research roadmap on this page includes planned work.
+The [project README](https://github.com/unseon/qt-safe-coder#quick-start) records the tested implementation. The research roadmap on this page includes planned work.
 
 | Component | What has been demonstrated |
 | --- | --- |
@@ -26,7 +26,7 @@ delete p;
 int value = *q;
 ```
 
-The current straight-line theorem is `check_sound`. If `check program = .pass`, then `ReachesUAF initial program` is false. The [Lean source and proof](https://github.com/unseon/qt-safe-coder/blob/main/QtSafeCoder.lean) and the [worked examples](https://github.com/unseon/qt-safe-coder#worked-example--from-c-to-ir) show how this works. Completeness is a separate question about how many safe programs the checker accepts.
+The current straight-line theorem is `check_sound`. If `check program = .pass`, then `ReachesUAF initial program` is false. The [Lean source and proof](https://github.com/unseon/qt-safe-coder/blob/main/QtSafeCoder.lean) and the [worked examples](https://github.com/unseon/qt-safe-coder/blob/main/docs/phase-0.md#worked-example--from-c-to-ir) show how this works. Completeness is a separate question about how many safe programs the checker accepts.
 
 ## Scope
 
@@ -55,7 +55,7 @@ flowchart TD
 
 Clang parses the source and resolves declarations and types. The frontend translates supported operations into safety IR. Lean checks lifetime rules in the development environment. The application continues through the existing compiler and runtime.
 
-The [README's converter walkthrough](https://github.com/unseon/qt-safe-coder#experimental-clang-frontend) explains the AST-to-IR mapping. The [separate-file function call example](https://github.com/unseon/qt-safe-coder#checking-a-use-after-free-across-function-calls) shows where a caller relies on a manually supplied lifetime summary.
+The [Clang frontend guide](https://github.com/unseon/qt-safe-coder/blob/main/docs/clang-frontend.md) explains the AST-to-IR mapping. The [separate-file function call example](https://github.com/unseon/qt-safe-coder/blob/main/docs/clang-frontend.md#checking-a-use-after-free-across-function-calls) shows where a caller relies on a manually supplied lifetime summary.
 
 ## Qt semantic model
 
